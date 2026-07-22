@@ -8,6 +8,7 @@
 
 #import <ThingSmartCameraKit/ThingSmartCameraKit.h>
 #import "CameraNewViewController.h"
+#import "CameraDualStreamViewController.h"
 
 #import "UIView+CameraAdditions.h"
 
@@ -19,6 +20,15 @@
     if (deviceModel.isIPCDevice) {
         CameraDevice *cameraDevice = [CameraDeviceManager.sharedManager getCameraDeviceWithDevId:deviceModel.devId];
         UIViewController *panelPage = [[CameraNewViewController alloc] initWithDeviceId:deviceModel.devId];
+        [tp_topMostViewController().navigationController pushViewController:panelPage animated:YES];
+        return YES;
+    }
+    return NO;
+}
+
++ (BOOL)openDualStreamPanelWithDeviceModel:(ThingSmartDeviceModel *)deviceModel {
+    if (deviceModel.isIPCDevice) {
+        UIViewController *panelPage = [[CameraDualStreamViewController alloc] initWithDeviceId:deviceModel.devId];
         [tp_topMostViewController().navigationController pushViewController:panelPage animated:YES];
         return YES;
     }

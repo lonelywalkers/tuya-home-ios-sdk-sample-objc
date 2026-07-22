@@ -200,10 +200,13 @@
 		AF5531C525A5620900E13562 /* UserInformationTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = AF5531C425A5620900E13562 /* UserInformationTableViewController.m */; };
 		AF5531CA25A564EE00E13562 /* UserInformation.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AF5531C825A564EE00E13562 /* UserInformation.storyboard */; };
 		AF5531D025A58F8A00E13562 /* Alert.m in Sources */ = {isa = PBXBuildFile; fileRef = AF5531CF25A58F8A00E13562 /* Alert.m */; };
+		B2FA7685C2045DCD2584AB16 /* CameraDualStreamViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 95A20304B160007D0543E01E /* CameraDualStreamViewController.m */; };
+		E55A9026C3FFAD3D9C6EB42C /* CameraDualStreamSession.m in Sources */ = {isa = PBXBuildFile; fileRef = 58CA25AE397F257AE1D31278 /* CameraDualStreamSession.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		294ED4FB8988BB46DF95A857 /* Pods-TuyaAppSDKSample-iOS-ObjC.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-TuyaAppSDKSample-iOS-ObjC.release.xcconfig"; path = "Target Support Files/Pods-TuyaAppSDKSample-iOS-ObjC/Pods-TuyaAppSDKSample-iOS-ObjC.release.xcconfig"; sourceTree = "<group>"; };
+		2ED85C2DA3CA09D32DDAAB02 /* CameraDualStreamSession.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = CameraDualStreamSession.h; sourceTree = "<group>"; };
 		3485435B25C2631D00F1EF21 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/SwitchHome.storyboard; sourceTree = "<group>"; };
 		3485435D25C2631D00F1EF21 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/APMode.storyboard; sourceTree = "<group>"; };
 		3485435F25C2631D00F1EF21 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/DeviceList.storyboard; sourceTree = "<group>"; };
@@ -274,6 +277,8 @@
 		34FF2E0525B03E7300152CA6 /* HomeDetailTableViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HomeDetailTableViewController.m; sourceTree = "<group>"; };
 		34FF2E0825B0649100152CA6 /* EditHomeTableViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EditHomeTableViewController.h; sourceTree = "<group>"; };
 		34FF2E0925B0649100152CA6 /* EditHomeTableViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EditHomeTableViewController.m; sourceTree = "<group>"; };
+		47F64A36D01D0E5D1FB26741 /* CameraDualStreamViewController.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = CameraDualStreamViewController.h; sourceTree = "<group>"; };
+		58CA25AE397F257AE1D31278 /* CameraDualStreamSession.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = CameraDualStreamSession.m; sourceTree = "<group>"; };
 		6714644B289A111A0045F9AD /* ThingLinkDeviceControlController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThingLinkDeviceControlController.h; sourceTree = "<group>"; };
 		6714644C289A111A0045F9AD /* ThingLinkDeviceControlController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ThingLinkDeviceControlController.m; sourceTree = "<group>"; };
 		677A4C5C2890D372007C0AE8 /* ThingLinkBindViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ThingLinkBindViewController.h; sourceTree = "<group>"; };
@@ -492,6 +497,7 @@
 		93FC17372BC4EB9900F9EAA5 /* UIViewController+InterfaceOrientations.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+InterfaceOrientations.m"; sourceTree = "<group>"; };
 		93FC17392BC53B3D00F9EAA5 /* NSURL+DemoQuery.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NSURL+DemoQuery.h"; sourceTree = "<group>"; };
 		93FC173A2BC53B3D00F9EAA5 /* NSURL+DemoQuery.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = "NSURL+DemoQuery.m"; sourceTree = "<group>"; };
+		95A20304B160007D0543E01E /* CameraDualStreamViewController.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = CameraDualStreamViewController.m; sourceTree = "<group>"; };
 		9A4C4906260B29A20000D9EA /* BLEModelViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BLEModelViewController.h; sourceTree = "<group>"; };
 		9A4C4907260B29A20000D9EA /* BLEModelViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BLEModelViewController.m; sourceTree = "<group>"; };
 		9A4C490B260B2A960000D9EA /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/BLE.storyboard; sourceTree = "<group>"; };
@@ -635,6 +641,18 @@
 			path = HomeManagement;
 			sourceTree = "<group>";
 		};
+		68C88EC271D4BFF7E8FA58FB /* DualStream */ = {
+			isa = PBXGroup;
+			children = (
+				2ED85C2DA3CA09D32DDAAB02 /* CameraDualStreamSession.h */,
+				58CA25AE397F257AE1D31278 /* CameraDualStreamSession.m */,
+				47F64A36D01D0E5D1FB26741 /* CameraDualStreamViewController.h */,
+				95A20304B160007D0543E01E /* CameraDualStreamViewController.m */,
+			);
+			name = DualStream;
+			path = DualStream;
+			sourceTree = "<group>";
+		};
 		89046D2CCA6C224CC0D020FB /* Pods */ = {
 			isa = PBXGroup;
 			children = (
@@ -678,6 +696,7 @@
 				938CBC6129E810DD0086C6F4 /* Assets */,
 				93FC17232BC38BE900F9EAA5 /* CameraPanelEntry.h */,
 				93FC17242BC38BE900F9EAA5 /* CameraPanelEntry.m */,
+				68C88EC271D4BFF7E8FA58FB /* DualStream */,
 			);
 			path = CameraDevice;
 			sourceTree = "<group>";
@@ -1422,6 +1441,8 @@
 				938CBCBF29E810DE0086C6F4 /* CameraCruiseView.m in Sources */,
 				938CBCB729E810DE0086C6F4 /* CameraLoadingButton.m in Sources */,
 				348543A325C2AAF000F1EF21 /* DeviceListTableViewController.m in Sources */,
+				E55A9026C3FFAD3D9C6EB42C /* CameraDualStreamSession.m in Sources */,
+				B2FA7685C2045DCD2584AB16 /* CameraDualStreamViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
