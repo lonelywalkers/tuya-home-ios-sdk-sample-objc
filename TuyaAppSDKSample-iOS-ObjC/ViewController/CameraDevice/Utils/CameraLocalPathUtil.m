@@ -17,6 +17,8 @@
 
 @property (nonatomic, copy) NSString *innerPlaybackLoclPath;
 
+@property (nonatomic, copy) NSString *innerDualStreamSnapshotPath;
+
 @end
 
 @implementation CameraLocalPathUtil
@@ -80,6 +82,31 @@
 + (NSString *)generateRandomLocalPath {
     NSString *filePrefix = [[self.sharedManager filePrefixWithDate:NSDate.date] stringByAppendingString:@".mp4"];
     return [self.sharedManager.innerPlaybackLoclPath stringByAppendingPathComponent:filePrefix];
+}
+
+- (NSString *)innerDualStreamSnapshotPath {
+    if (!_innerDualStreamSnapshotPath) {
+        NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+        _innerDualStreamSnapshotPath = [paths.firstObject stringByAppendingPathComponent:@"dual_stream_snapshot"];
+        BOOL isDirectory = YES;
+        BOOL isExist = [[NSFileManager defaultManager] fileExistsAtPath:_innerDualStreamSnapshotPath isDirectory:&isDirectory];
+        if (isExist && !isDirectory) {
+            [[NSFileManager defaultManager] removeItemAtPath:_innerDualStreamSnapshotPath error:nil];
+            [[NSFileManager defaultManager] createDirectoryAtPath:_innerDualStreamSnapshotPath withIntermediateDirectories:NO attributes:nil error:nil];
+        } else if (!isExist) {
+            [[NSFileManager defaultManager] createDirectoryAtPath:_innerDualStreamSnapshotPath withIntermediateDirectories:NO attributes:nil error:nil];
+        }
+    }
+    return _innerDualStreamSnapshotPath;
+}
+
++ (NSString *)dualStreamSnapshotDirectory {
+    return self.sharedManager.innerDualStreamSnapshotPath;
+}
+
++ (NSString *)dualStreamSnapshotPathWithCaptureTag:(NSString *)captureTag streamLabel:(NSString *)streamLabel {
+    NSString *fileName = [NSString stringWithFormat:@"%@_%@.jpg", captureTag, streamLabel];
+    return [self.dualStreamSnapshotDirectory stringByAppendingPathComponent:fileName];
 }
 
 @end

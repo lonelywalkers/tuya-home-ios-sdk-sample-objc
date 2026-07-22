@@ -24,6 +24,23 @@
         self.home.delegate = self;
         [self updateHomeDetail];
     }
+
+    // 长按 IPC 设备行进入"双流预览"演示页，不影响原有单击进入单流预览的流程
+    UILongPressGestureRecognizer *longPress = [[UILongPressGestureRecognizer alloc] initWithTarget:self action:@selector(handleDeviceRowLongPress:)];
+    [self.tableView addGestureRecognizer:longPress];
+}
+
+- (void)handleDeviceRowLongPress:(UILongPressGestureRecognizer *)gesture {
+    if (gesture.state != UIGestureRecognizerStateBegan) {
+        return;
+    }
+    CGPoint point = [gesture locationInView:self.tableView];
+    NSIndexPath *indexPath = [self.tableView indexPathForRowAtPoint:point];
+    if (!indexPath || indexPath.row >= self.home.deviceList.count) {
+        return;
+    }
+    ThingSmartDeviceModel *deviceModel = self.home.deviceList[indexPath.row];
+    [CameraPanelEntry openDualStreamPanelWithDeviceModel:deviceModel];
 }
 
 #pragma mark - Table view data source
